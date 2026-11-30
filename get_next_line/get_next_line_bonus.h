@@ -6,7 +6,7 @@
 /*   By: haelkhad <haelkhad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 12:42:11 by haelkhad          #+#    #+#             */
-/*   Updated: 2026/11/29 13:17:35 by haelkhad         ###   ########.fr       */
+/*   Updated: 2026/11/30 09:48:12 by haelkhad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,12 +23,9 @@
 
 char	*get_next_line(int fd);
 size_t	slen(const char *s);
-char	*strchr(const char *s, int c);
+char	*f_strchr(const char *s, int c);
 char	*strjoin(char *s1, char *s2);
 char	*substr(char *s, unsigned int start, size_t len);
-char	*strdup(const char *s);
-char	*read_to_statsh(int fd, char *statsh);
-char	*extract_line(char *statsh);
-char	*clean_statsh(char *statsh);
+char	*f_strdup(const char *s);
 
 #endif

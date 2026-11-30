@@ -6,7 +6,7 @@
 /*   By: haelkhad <haelkhad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 12:31:56 by haelkhad          #+#    #+#             */
-/*   Updated: 2026/11/29 12:38:29 by haelkhad         ###   ########.fr       */
+/*   Updated: 2026/11/30 10:40:27 by haelkhad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,11 @@ char	*read_to_statsh(int fd, char *statsh)
 	char	*buf;
 	ssize_t	bytes_read;
 
-	buf = malloc((size_t)BUFFER_SIZE + 1);
+	buf = malloc(sizeof(char) * BUFFER_SIZE + 1);
 	if (!buf)
 		return (free(statsh), NULL);
 	bytes_read = 1;
-	while (bytes_read > 0 && !strchr(statsh, '\n'))
+	while (bytes_read > 0 && !f_strchr(statsh, '\n'))
 	{
 		bytes_read = read(fd, buf, BUFFER_SIZE);
 		if (bytes_read <= 0)
@@ -44,7 +44,7 @@ char	*extract_line(char *statsh)
 
 	if (!statsh || !statsh[0])
 		return (NULL);
-	ln = strchr(statsh, '\n');
+	ln = f_strchr(statsh, '\n');
 	if (ln)
 		len = (ln - statsh) + 1;
 	else
@@ -60,7 +60,7 @@ char	*clean_statsh(char *statsh)
 
 	if (!statsh)
 		return (NULL);
-	nl = strchr(statsh, '\n');
+	nl = f_strchr(statsh, '\n');
 	if (!nl || !nl[1])
 	{
 		free(statsh);

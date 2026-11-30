@@ -6,7 +6,7 @@
 /*   By: haelkhad <haelkhad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 12:42:16 by haelkhad          #+#    #+#             */
-/*   Updated: 2026/11/29 13:11:09 by haelkhad         ###   ########.fr       */
+/*   Updated: 2026/11/30 08:35:34 by haelkhad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ size_t	slen(const char *s)
 	return (i);
 }
 
-char	*strchr(const char *s, int c)
+char	*f_strchr(const char *s, int c)
 {
 	size_t	i;
 
@@ -96,7 +96,7 @@ char	*substr(char *s, unsigned int start, size_t len)
 	return (str);
 }
 
-char	*strdup(const char *s)
+char	*f_strdup(const char *s)
 {
 	char	*ptr;
 	size_t	i;
