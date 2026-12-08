@@ -6,7 +6,7 @@
 /*   By: haelkhad <haelkhad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 12:38:48 by haelkhad          #+#    #+#             */
-/*   Updated: 2026/11/30 08:39:01 by haelkhad         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:44:17 by haelkhad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ char	*strjoin(char *s1, char *s2)
 	total = slen(s1) + slen(s2);
 	ptr = malloc(total + 1);
 	if (!ptr)
-		return (NULL);
+		return (free(s1), NULL);
 	i = 0;
 	j = 0;
 	if (s1)

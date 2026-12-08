@@ -6,14 +6,13 @@
 /*   By: haelkhad <haelkhad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 12:41:35 by haelkhad          #+#    #+#             */
-/*   Updated: 2026/11/30 09:47:40 by haelkhad         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:31:40 by haelkhad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
 
-# include <fcntl.h>
 # include <stdlib.h>
 # include <unistd.h>
 

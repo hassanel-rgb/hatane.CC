@@ -6,24 +6,24 @@
 /*   By: haelkhad <haelkhad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 12:41:45 by haelkhad          #+#    #+#             */
-/*   Updated: 2026/11/30 10:40:09 by haelkhad         ###   ########.fr       */
+/*   Updated: 2026/12/08 11:46:43 by haelkhad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 char	*read_to_statsh(int fd, char *statsh)
 {
 	char	*buf;
 	ssize_t	bytes_read;
 
-	buf = malloc(sizeof(char) * BUFFER_SIZE + 1);
+	buf = malloc(sizeof(char) * (size_t)BUFFER_SIZE + 1);
 	if (!buf)
 		return (free(statsh), NULL);
 	bytes_read = 1;
 	while (bytes_read > 0 && !f_strchr(statsh, '\n'))
 	{
-		bytes_read = read(fd, buf, BUFFER_SIZE);
+		bytes_read = read(fd, buf, (size_t)BUFFER_SIZE);
 		if (bytes_read <= 0)
 			break ;
 		buf[bytes_read] = '\0';
@@ -73,10 +73,10 @@ char	*clean_statsh(char *statsh)
 
 char	*get_next_line(int fd)
 {
-	static char	*statsh[1024];
+	static char	*statsh[MAX_FD];
 	char		*line;
 
-	if (fd < 0 || fd >= 1024 || BUFFER_SIZE <= 0)
+	if (fd < 0 || fd >= MAX_FD || BUFFER_SIZE <= 0)
 		return (NULL);
 	statsh[fd] = read_to_statsh(fd, statsh[fd]);
 	if (!statsh[fd])

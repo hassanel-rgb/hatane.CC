@@ -6,7 +6,7 @@
 /*   By: haelkhad <haelkhad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 12:42:16 by haelkhad          #+#    #+#             */
-/*   Updated: 2026/11/30 08:35:34 by haelkhad         ###   ########.fr       */
+/*   Updated: 2026/12/08 09:15:52 by haelkhad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ char	*substr(char *s, unsigned int start, size_t len)
 		return (NULL);
 	l = slen(s);
 	if (start >= l)
-		return (strdup(""));
+		return (f_strdup(""));
 	if (l - start < len)
 		len = l - start;
 	str = malloc(len + 1);

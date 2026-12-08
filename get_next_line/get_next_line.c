@@ -6,7 +6,7 @@
 /*   By: haelkhad <haelkhad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 12:31:56 by haelkhad          #+#    #+#             */
-/*   Updated: 2026/11/30 10:40:27 by haelkhad         ###   ########.fr       */
+/*   Updated: 2026/12/08 11:29:16 by haelkhad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,13 @@ char	*read_to_statsh(int fd, char *statsh)
 	char	*buf;
 	ssize_t	bytes_read;
 
-	buf = malloc(sizeof(char) * BUFFER_SIZE + 1);
+	buf = malloc(sizeof(char) * (size_t)BUFFER_SIZE + 1);
 	if (!buf)
 		return (free(statsh), NULL);
 	bytes_read = 1;
 	while (bytes_read > 0 && !f_strchr(statsh, '\n'))
 	{
-		bytes_read = read(fd, buf, BUFFER_SIZE);
+		bytes_read = read(fd, buf, (size_t)BUFFER_SIZE);
 		if (bytes_read <= 0)
 			break ;
 		buf[bytes_read] = '\0';
@@ -62,10 +62,7 @@ char	*clean_statsh(char *statsh)
 		return (NULL);
 	nl = f_strchr(statsh, '\n');
 	if (!nl || !nl[1])
-	{
-		free(statsh);
-		return (NULL);
-	}
+		return (free(statsh), NULL);
 	new_statsh = substr(nl + 1, 0, slen(nl + 1));
 	free(statsh);
 	return (new_statsh);
