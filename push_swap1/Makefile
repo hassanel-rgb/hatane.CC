@@ -15,6 +15,9 @@ SRCS = parsing/has_duplicates.c\
 	   disorder.c\
 	   rank.c\
 	   op_swap.c\
+	   op_push.c\
+	   op_rotate.c\
+	   op_reverse_rotate.c\
 	   main.c
 
 

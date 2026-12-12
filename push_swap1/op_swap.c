@@ -17,7 +17,7 @@ static int	swap(t_stack *stack)
 	t_node	*first;
 	t_node	*second;
 
-	if (!stack || stack->size < 2)
+	if (!stack || !stack->head || !stack->head->next ||stack->size < 2)
 		return (0);
 	first = stack->head;
 	second = first->next;
