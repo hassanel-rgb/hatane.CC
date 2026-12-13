@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: haelkhad <haelkhad@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 16:43:27 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/12 08:38:51 by haelkhad         ###   ########.fr       */
+/*   Updated: 2026/12/12 19:50:05 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,16 +41,20 @@ t_node				*new_node(int value);
 void				add_back(t_stack *stack, t_node *node);
 int					do_stack(t_stack *a, int *arr, int size);
 void				free_all(t_stack *stack);
-float this_is_disorder(int *arr, int size);
-void    assign_rank(t_stack *a);
-void	op_swap(t_stack *a, t_stack *b);
-void    op_push_a(t_stack *a, t_stack *b);
-void    op_push_b(t_stack *a, t_stack *b);
-void	op_rotate_a(t_stack *a);
-void	op_rotate_b(t_stack *b);
-void	op_rotate_rr(t_stack *a, t_stack *b);
-void	rrotate_a(t_stack *a);
-void	rrotate_b(t_stack *b);
-void	rrotate_both(t_stack *a, t_stack *b);
+float				this_is_disorder(int *arr, int size);
+void				assign_rank(t_stack *a);
+void				op_swap(t_stack *a, t_stack *b);
+void				op_push_a(t_stack *a, t_stack *b);
+void				op_push_b(t_stack *a, t_stack *b);
+void				op_rotate_a(t_stack *a);
+void				op_rotate_b(t_stack *b);
+void				op_rotate_rr(t_stack *a, t_stack *b);
+void				rrotate_a(t_stack *a);
+void				rrotate_b(t_stack *b);
+void				rrotate_both(t_stack *a, t_stack *b);
+int					find_rank(t_stack *a, int rank);
+int					is_sorted(t_stack *a);
+void				move(t_stack *a, int rank);
+void				simple_sort(t_stack *a, t_stack *b);
 
 #endif
