@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 16:43:27 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/12 19:50:05 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/15 21:03:06 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,11 @@ typedef struct s_node
 	int				rank;
 	struct s_node	*next;
 }					t_node;
+
+# define SIMPLE 1
+# define MEDIUM 2
+# define COMPLEX 3
+# define ADAPTIVE 4
 
 typedef struct p_stack
 {
@@ -56,5 +61,15 @@ int					find_rank(t_stack *a, int rank);
 int					is_sorted(t_stack *a);
 void				move(t_stack *a, int rank);
 void				simple_sort(t_stack *a, t_stack *b);
+int					calculate_chunk_size(int size);
+void				push_chunk(t_stack *a, t_stack *b, int start, int end);
+void				select_algorithm(t_stack *a, t_stack *b, int mode);
+int					get_mode(int argc, char **argv);
+void				medium_sort(t_stack *a, t_stack *b);
+int					get_insert_position(t_stack *b, int rank);
+void				insert_rank_b(t_stack *a, t_stack *b, int rank);
+void				rotate_to_position(t_stack *b, int pos);
+int					find_max_index(t_stack *b, int chunk_size);
+void				push_max_to_a(t_stack *a, t_stack *b, int index);
 
 #endif

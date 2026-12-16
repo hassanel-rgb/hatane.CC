@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_flags.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haelkhad <haelkhad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:27:20 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/08 14:32:19 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/16 21:24:51 by haelkhad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,28 +52,40 @@ int	is_valid_flag(char *arg)
 	return (0);
 }
 
+static int	parse_one_flag(char *arg, int *bench, int *modes)
+{
+	if (ft_strcmp(arg, "--bench") == 0)
+	{
+		if (*bench)
+			return (0);
+		*bench = 1;
+		return (1);
+	}
+	if (is_valid_flag(arg))
+	{
+		(*modes)++;
+		if (*modes > 1)
+			return (0);
+		return (1);
+	}
+	return (0);
+}
+
 int	check_flags(int argc, char **argv)
 {
-	int		i;
-	int		f;
-	char	*duplic[5];
+	int	i;
+	int	bench;
+	int	modes;
 
 	i = 1;
-	f = 0;
-	while (i < argc)
+	bench = 0;
+	modes = 0;
+	while (i < argc && argv[i][0] == '-' && argv[i][1] == '-')
 	{
-		if (argv[i][0] == '-' && argv[i][1] == '-')
-		{
-			if (!is_valid_flag(argv[i]))
-				return (-1);
-			duplic[f++] = argv[i];
-		}
-		else
-			break ;
+		if (!parse_one_flag(argv[i], &bench, &modes))
+			return (-1);
 		i++;
 	}
-	if (check_duplicates(duplic, f) == 1)
-		return (-1);
 	if (i == argc)
 		return (-1);
 	return (i);

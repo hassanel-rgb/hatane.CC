@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   op_swap.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: haelkhad <haelkhad@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:28:14 by haelkhad          #+#    #+#             */
-/*   Updated: 2026/12/12 08:38:31 by haelkhad         ###   ########.fr       */
+/*   Updated: 2026/12/16 09:43:49 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static int	swap(t_stack *stack)
 	t_node	*first;
 	t_node	*second;
 
-	if (!stack || !stack->head || !stack->head->next ||stack->size < 2)
+	if (!stack || !stack->head || !stack->head->next || stack->size < 2)
 		return (0);
 	first = stack->head;
 	second = first->next;
@@ -27,10 +27,10 @@ static int	swap(t_stack *stack)
 	return (1);
 }
 
-void op_swap(t_stack *a, t_stack *b)
+void	op_swap(t_stack *a, t_stack *b)
 {
-	int	did_a;
-	int	did_b;
+	int did_a;
+	int did_b;
 
 	did_a = swap(a);
 	did_b = swap(b);

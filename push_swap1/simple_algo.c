@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   simple_algo.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 09:41:12 by ottouije          #+#    #+#             */
+/*   Updated: 2026/12/16 09:41:50 by ottouije         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	is_sorted(t_stack *a)
@@ -73,4 +85,3 @@ void	simple_sort(t_stack *a, t_stack *b)
 		op_push_a(a, b);
 	}
 }
-// add conditoin if a is sorted before
