@@ -6,7 +6,7 @@
 /*   By: haelkhad <haelkhad@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:27:20 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/16 21:24:51 by haelkhad         ###   ########.fr       */
+/*   Updated: 2026/12/19 20:23:29 by haelkhad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,3 +90,4 @@ int	check_flags(int argc, char **argv)
 		return (-1);
 	return (i);
 }
+

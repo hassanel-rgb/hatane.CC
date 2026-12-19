@@ -1,31 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_memcmp.c                                        :+:      :+:    :+:   */
+/*   ft_memcpy.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/16 15:31:38 by ottouije          #+#    #+#             */
-/*   Updated: 2026/10/24 22:21:19 by ottouije         ###   ########.fr       */
+/*   Created: 2026/12/18 20:39:32 by ottouije          #+#    #+#             */
+/*   Updated: 2026/12/18 20:39:33 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "push_swap.h"
 
-int	ft_memcmp(const void *s1, const void *s2, size_t n)
+void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
-	const unsigned char	*p;
-	const unsigned char	*f;
 	size_t				i;
+	unsigned char		*p;
+	const unsigned char	*f = (const unsigned char *)src;
 
 	i = 0;
-	p = (const unsigned char *)s1;
-	f = (const unsigned char *)s2;
+	p = (unsigned char *)dest;
 	while (i < n)
 	{
-		if (p[i] != f[i])
-			return (p[i] - f[i]);
+		p[i] = f[i];
 		i++;
 	}
-	return (0);
+	return (dest);
 }

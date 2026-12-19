@@ -6,14 +6,13 @@
 /*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 16:43:27 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/15 21:03:06 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:46:39 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "libft.h"
 # include <stdio.h> //remove before push
 # include <stdlib.h>
 # include <unistd.h>
@@ -63,7 +62,8 @@ void				move(t_stack *a, int rank);
 void				simple_sort(t_stack *a, t_stack *b);
 int					calculate_chunk_size(int size);
 void				push_chunk(t_stack *a, t_stack *b, int start, int end);
-void				select_algorithm(t_stack *a, t_stack *b, int mode);
+void				select_algorithm(t_stack *a, t_stack *b, int mode,
+						float disorder);
 int					get_mode(int argc, char **argv);
 void				medium_sort(t_stack *a, t_stack *b);
 int					get_insert_position(t_stack *b, int rank);
@@ -71,5 +71,14 @@ void				insert_rank_b(t_stack *a, t_stack *b, int rank);
 void				rotate_to_position(t_stack *b, int pos);
 int					find_max_index(t_stack *b, int chunk_size);
 void				push_max_to_a(t_stack *a, t_stack *b, int index);
-
+void				radix_sort(t_stack *a, t_stack *b);
+void				radix_pass(t_stack *a, t_stack *b, int bit);
+int					get_max_bits(int size);
+int					ft_atoi(const char *nptr);
+int					ft_strcmp(const char *s1, const char *s2);
+void				*ft_memcpy(void *dest, const void *src, size_t n);
+int					swap(t_stack *stack);
+int					rotate(t_stack *stack);
+int					rrotate(t_stack *stack);
+int					push(t_stack *src, t_stack *dst);
 #endif

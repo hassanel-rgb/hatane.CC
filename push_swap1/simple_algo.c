@@ -6,11 +6,13 @@
 /*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 09:41:12 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/16 09:41:50 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:07:31 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdio.h>
+
 
 int	is_sorted(t_stack *a)
 {

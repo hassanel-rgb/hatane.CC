@@ -1,31 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstclear.c                                      :+:      :+:    :+:   */
+/*   ft_strcmp.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/21 14:17:52 by ottouije          #+#    #+#             */
-/*   Updated: 2026/10/21 14:17:53 by ottouije         ###   ########.fr       */
+/*   Created: 2026/10/14 14:34:08 by ottouije          #+#    #+#             */
+/*   Updated: 2026/12/18 17:33:48 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "push_swap.h"
 
-void	ft_lstclear(t_list **lst, void (*del)(void *))
+int	ft_strcmp(const char *s1, const char *s2)
 {
-	t_list	*curr;
-	t_list	*temp;
+	size_t	i;
 
-	if (!lst || !*lst || !del)
-		return ;
-	curr = *lst;
-	while (curr)
+	i = 0;
+	while (s1[i] != '\0' || s2[i] != '\0')
 	{
-		del(curr->content);
-		temp = curr->next;
-		free(curr);
-		curr = temp;
+		if (s1[i] != s2[i])
+		{
+			return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+		}
+		i++;
 	}
-	*lst = NULL;
+	return (0);
 }

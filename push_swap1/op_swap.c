@@ -6,13 +6,13 @@
 /*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:28:14 by haelkhad          #+#    #+#             */
-/*   Updated: 2026/12/16 09:43:49 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:45:37 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	swap(t_stack *stack)
+int	swap(t_stack *stack)
 {
 	t_node	*first;
 	t_node	*second;
@@ -29,8 +29,8 @@ static int	swap(t_stack *stack)
 
 void	op_swap(t_stack *a, t_stack *b)
 {
-	int did_a;
-	int did_b;
+	int	did_a;
+	int	did_b;
 
 	did_a = swap(a);
 	did_b = swap(b);

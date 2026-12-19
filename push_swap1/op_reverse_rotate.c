@@ -6,13 +6,13 @@
 /*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 09:43:33 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/16 09:43:36 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:45:25 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	rrotate(t_stack *stack)
+int	rrotate(t_stack *stack)
 {
 	t_node	*new_head;
 	t_node	*first;

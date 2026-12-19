@@ -3,14 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   medium_algo.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: haelkhad <haelkhad@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 09:40:56 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/16 20:28:53 by haelkhad         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:07:26 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdio.h>
+
+
 
 int	calculate_chunk_size(int size)
 {
@@ -53,20 +56,20 @@ void	push_chunk(t_stack *a, t_stack *b, int start, int end)
 	}
 }
 
-int	find_max_index(t_stack *b, int chunk_size)
+int	find_max_index(t_stack *b, int size)
 {
 	int		i;
 	t_node	*node;
 	int		index;
 	int		max;
 
-	if (!b || !b->head || chunk_size <= 0)
+	if (!b || !b->head || size <= 0)
 		return (-1);
 	i = 0;
 	node = b->head;
 	index = 0;
 	max = node->rank;
-	while (i < chunk_size && node)
+	while (i < size && node)
 	{
 		if (max < node->rank)
 		{
@@ -82,32 +85,39 @@ int	find_max_index(t_stack *b, int chunk_size)
 void	push_max_to_a(t_stack *a, t_stack *b, int index)
 {
 	int	i;
+	int	rev;
 
 	i = 0;
-	while (i < index)
+	rev = b->size - index;
+	if (index <= b->size / 2)
 	{
-		op_rotate_b(b);
-		i++;
+		while (i < index)
+		{
+			op_rotate_b(b);
+			i++;
+		}
+	}
+	else
+	{
+		while (i < rev)
+		{
+			rrotate_b(b);
+			i++;
+		}
 	}
 	op_push_a(a, b);
-	i = 0;
-	while (i < index)
-	{
-		rrotate_b(b);
-		i++;
-	}
 }
 
 void	medium_sort(t_stack *a, t_stack *b)
 {
 	int	start;
 	int	end;
-	int	total;
 	int	index;
+	int	total;
 	int	chunk_size;
 
-	start = 0;
 	total = a->size;
+	start = 0;
 	assign_rank(a);
 	chunk_size = calculate_chunk_size(a->size);
 	while (start < total)
@@ -120,9 +130,7 @@ void	medium_sort(t_stack *a, t_stack *b)
 	}
 	while (b->size > 0)
 	{
-		index = find_max_index(b, chunk_size);
-		if (index < 0)
-			return ;
+		index = find_max_index(b, b->size);
 		push_max_to_a(a, b, index);
 	}
 }

@@ -1,27 +1,33 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putstr_fd.c                                     :+:      :+:    :+:   */
+/*   has_duplicates.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/16 16:08:00 by ottouije          #+#    #+#             */
-/*   Updated: 2026/10/24 22:22:04 by ottouije         ###   ########.fr       */
+/*   Created: 2026/12/07 14:21:02 by ottouije          #+#    #+#             */
+/*   Updated: 2026/12/18 17:38:50 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "push_swap.h"
 
-void	ft_putstr_fd(char *s, int fd)
+int	has_duplicates(int *arr, int size)
 {
 	int	i;
+	int	j;
 
-	if (!s)
-		return ;
 	i = 0;
-	while (s[i])
+	while (i < size)
 	{
-		write(fd, &s[i], 1);
+		j = i + 1;
+		while (j < size)
+		{
+			if (arr[i] == arr[j])
+				return (1);
+			j++;
+		}
 		i++;
 	}
+	return (0);
 }

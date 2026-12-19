@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 09:42:08 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/16 09:42:26 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/19 16:07:39 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,10 +36,21 @@ int	get_mode(int argc, char **argv)
 	return (ADAPTIVE);
 }
 
-void	select_algorithm(t_stack *a, t_stack *b, int mode)
+void	select_algorithm(t_stack *a, t_stack *b, int mode, float disorder)
 {
 	if (mode == SIMPLE)
 		simple_sort(a, b);
 	else if (mode == MEDIUM)
 		medium_sort(a, b);
+	else if (mode == COMPLEX)
+		radix_sort(a, b);
+	else if(mode == ADAPTIVE)
+	{
+		if(disorder <= 0.2)
+			simple_sort(a, b);
+		if(disorder > 0.2 && disorder <= 0.5)
+			medium_sort(a, b);
+		else if(disorder > 0.5)
+			radix_sort(a, b);
+	}
 }
